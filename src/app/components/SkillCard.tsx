@@ -48,7 +48,7 @@ function Extra({ kind }: { kind: Kind }) {
           <motion.path
             d="M2 6 Q10 0 18 5 T38 4"
             fill="none"
-            stroke="var(--qu-coral-500)"
+            stroke="var(--sky-deco)"
             strokeWidth="2.5"
             strokeLinecap="round"
             variants={{ rest: { pathLength: 0 }, hover: { pathLength: 1, transition: { duration: 0.6, ease: "easeOut" } } }}
@@ -66,7 +66,7 @@ function Extra({ kind }: { kind: Kind }) {
           {[0, 120, 240].map((a) => (
             <span
               key={a}
-              className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-[var(--qu-coral-500)]"
+              className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-[var(--sky-deco)]"
               style={{ transform: `rotate(${a}deg) translateY(-28px)` }}
             />
           ))}
@@ -77,7 +77,7 @@ function Extra({ kind }: { kind: Kind }) {
       return (
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-[var(--qu-coral-500)]"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-[var(--sky-deco)]"
           variants={{ rest: { scale: 0.3, opacity: 0 }, hover: { scale: 1, opacity: 1, transition: spring } }}
         />
       );
@@ -86,7 +86,7 @@ function Extra({ kind }: { kind: Kind }) {
       return (
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-xl border-2 border-[var(--qu-coral-500)]"
+          className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[var(--sky-deco)]"
           variants={{ rest: { scale: 1, opacity: 0 }, hover: { scale: [1, 1.7], opacity: [0.7, 0], transition: { duration: 0.9, repeat: Infinity, ease: "easeOut" } } }}
         />
       );
@@ -104,7 +104,7 @@ function Extra({ kind }: { kind: Kind }) {
   }
 }
 
-export function SkillCard({ label, icon: Icon }: { label: string; icon: ComponentType<{ className?: string }> }) {
+export function SkillCard({ label, icon: Icon, number }: { label: string; icon: ComponentType<{ className?: string }>; number?: number }) {
   const kind = KIND[label] ?? "proto";
   return (
     <motion.div
@@ -112,15 +112,21 @@ export function SkillCard({ label, icon: Icon }: { label: string; icon: Componen
       animate="rest"
       whileHover="hover"
       variants={{ rest: { y: 0 }, hover: { y: -4, transition: { type: "spring", stiffness: 400, damping: 26 } } }}
-      className="flex h-full flex-col items-center gap-2 rounded-2xl border border-white/70 bg-white/70 px-3 py-5 text-center backdrop-blur-md transition-shadow hover:shadow-[0_16px_32px_-24px_rgba(32,43,69,0.6)]"
+      className="relative flex h-full flex-col items-center gap-2 overflow-hidden rounded-[24px] bg-white px-3 pb-5 pt-9 text-center shadow-[var(--sky-card-shadow)] transition-shadow hover:shadow-[0_24px_44px_-22px_rgba(20,70,130,0.55)]"
     >
-      <span className="relative isolate grid size-10 place-items-center rounded-xl bg-[var(--qu-peach-100)] text-[var(--qu-text-accent)]">
+      {/* its number, big in Anton, as the reference numbers its steps */}
+      {number != null && (
+        <span aria-hidden className="sky-number pointer-events-none absolute left-3 top-2 text-[34px] text-[var(--sky-aqua-100)]">
+          {String(number).padStart(2, "0")}
+        </span>
+      )}
+      <span className="relative isolate grid size-12 place-items-center rounded-2xl bg-[var(--sky-tint)] text-[var(--qu-text-accent)]">
         <Extra kind={kind} />
         <motion.span variants={ICON[kind]} className="relative grid place-items-center">
           <Icon className="size-5" />
         </motion.span>
       </span>
-      <span className="text-[12px] font-medium text-[var(--qu-text-heading)]">{label}</span>
+      <span className="text-[13px] font-bold text-[var(--qu-text-heading)]">{label}</span>
     </motion.div>
   );
 }

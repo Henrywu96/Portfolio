@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PuffyCloud, SkyFooter, Wave } from "./Sky";
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,7 +46,7 @@ const RARITY: Record<
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-md bg-white px-2.5 py-1 text-[12px] text-[var(--qu-text-body)] ring-1 ring-[var(--qu-border-default)]">
+    <span className="rounded-full bg-white px-3 py-1 text-[12px] font-bold text-[var(--sky-teal-700)] shadow-[var(--sky-pill-shadow)]">
       {children}
     </span>
   );
@@ -84,14 +85,28 @@ export function CaseStudyPage({
   const chapter = tabs.indexOf(tab) + 1;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[var(--qu-surface-page)] text-[var(--qu-text-heading)]">
-      <div className="border-b border-[var(--qu-border-default)] bg-[var(--qu-surface-page)]/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--sky-page)] text-[var(--qu-text-heading)]">
+      {/* the top of the page sits in the same rainbow sky as the home hero */}
+      <div className="relative isolate">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] overflow-hidden" style={{ background: "var(--sky-rainbow)" }}>
+          <PuffyCloud className="absolute -left-10 top-24 w-56 opacity-90" />
+          <PuffyCloud className="absolute -right-12 top-10 w-64 opacity-90" />
+          <PuffyCloud className="absolute right-[30%] top-[46%] w-40 opacity-70" />
+          <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-[var(--sky-page)]" />
+        </div>
+      <div className="px-3 pt-3 md:pt-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-white/90 py-2 pl-2 pr-2 shadow-[0_10px_30px_-12px_rgba(30,70,130,0.35)] ring-1 ring-white backdrop-blur-md">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-[14px] text-[var(--qu-text-body)] transition hover:text-[var(--qu-text-heading)]"
+            className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-bold text-[var(--qu-text-heading)] transition hover:bg-[var(--sky-aqua-50)] hover:text-[var(--qu-text-accent)]"
           >
             <ArrowLeft className="size-4" /> Back to Quest Log
+          </button>
+          <button
+            onClick={() => openContact(`Hello Henry`)}
+            className="sky-btn sky-btn--teal sky-btn--sm"
+          >
+            Contact
           </button>
         </div>
       </div>
@@ -102,18 +117,18 @@ export function CaseStudyPage({
         const heading = (
           <>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.2em] text-[var(--qu-text-accent)]">
+              <p className="sky-eyebrow">
                 <Scroll className="size-3.5" /> QUEST LOG
               </p>
               <span className={rarity.badge}>{rarity.label}</span>
-              <span className="inline-flex items-center gap-1 rounded-md bg-[var(--qu-surface-dark)] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--qu-surface-dark)] px-2.5 py-1 text-[10px] font-bold tracking-wider text-white">
                 <Sword className="size-3" /> LV.{rarity.level}
               </span>
             </div>
-            <h1 className="mt-2 text-[36px] leading-none text-[var(--qu-text-heading)] sm:text-[48px] md:text-[52px]">
+            <h1 className="mt-4 text-[44px] font-bold leading-none text-[var(--sky-teal-500)] sm:text-[56px] md:text-[64px]">
               {project.name}
             </h1>
-            <p className="mt-3 max-w-md text-[17px] leading-relaxed text-[var(--qu-text-body)]">
+            <p className="mt-3 max-w-md text-[17px] font-semibold leading-relaxed text-[var(--sky-teal-700)]">
               {cs.subtitle}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -135,13 +150,13 @@ export function CaseStudyPage({
                     href={proto.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--qu-action-primary)] px-5 py-3 text-[14px] font-semibold text-[var(--qu-text-on-accent)] shadow-[var(--qu-shadow-glow-coral)] transition hover:brightness-105"
+                    className="sky-btn sky-btn--primary"
                   >
                     View Prototype <ArrowRight className="size-4" />
                   </a>
                   <button
                     onClick={() => setShowProtoModal(true)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--qu-border-default)] bg-white px-5 py-3 text-[14px] font-semibold text-[var(--qu-text-heading)] transition hover:bg-[var(--qu-surface-inset)]"
+                    className="sky-btn sky-btn--secondary"
                   >
                     Request a walkthrough
                   </button>
@@ -149,7 +164,7 @@ export function CaseStudyPage({
               ) : (
                 <button
                   onClick={() => setShowProtoModal(true)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--qu-action-primary)] px-5 py-3 text-[14px] font-semibold text-[var(--qu-text-on-accent)] shadow-[var(--qu-shadow-glow-coral)] transition hover:brightness-105"
+                  className="sky-btn sky-btn--primary"
                 >
                   Request Prototype <ArrowRight className="size-4" />
                 </button>
@@ -159,17 +174,17 @@ export function CaseStudyPage({
         );
         if (cs.coverImage) {
           return (
-            <section className="mx-auto max-w-6xl px-5 pt-8 sm:pt-10">
+            <section className="mx-auto max-w-6xl px-5 pt-8 sm:pt-12">
               <motion.div
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6 }}
-                className="overflow-hidden rounded-3xl border border-[var(--qu-border-default)] bg-[var(--qu-surface-inset)]"
+                className="overflow-hidden rounded-[32px] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(30,70,130,0.55)]"
               >
                 <img
                   src={cs.coverImage}
                   alt={`${project.name}: final V2 screens`}
-                  className="block aspect-[4/3] w-full object-cover sm:aspect-[16/8] md:aspect-[12/5]"
+                  className="block aspect-[4/3] w-full rounded-[26px] object-cover sm:aspect-[16/8] md:aspect-[12/5]"
                 />
               </motion.div>
               <motion.div
@@ -200,7 +215,7 @@ export function CaseStudyPage({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6 }}
-                className="relative overflow-hidden rounded-3xl"
+                className="relative overflow-hidden rounded-[32px] bg-white shadow-[var(--sky-card-shadow)]"
               >
                 <div
                   className="absolute inset-0"
@@ -228,11 +243,11 @@ export function CaseStudyPage({
 
       {/* TL;DR */}
       <section className="mx-auto mt-8 max-w-6xl px-5">
-        <div className="rounded-2xl border border-[var(--qu-border-default)] bg-white/70 p-5">
-          <p className="text-[11px] font-bold tracking-[0.2em] text-[var(--qu-text-accent)]">
+        <div className="rounded-[28px] bg-white p-6 shadow-[var(--sky-card-shadow)] md:p-8">
+          <p className="inline-flex rounded-full bg-[var(--sky-yellow-400)] px-3 py-1 text-[11px] font-extrabold tracking-[0.2em] text-[var(--sky-ink)]">
             TL;DR
           </p>
-          <div className="mt-3 divide-y divide-[var(--qu-border-default)]">
+          <div className="mt-4 divide-y divide-[var(--sky-line)]">
             {[
               ["Problem", cs.tldr.problem],
               ["What I did", cs.tldr.whatIDid],
@@ -242,7 +257,7 @@ export function CaseStudyPage({
                 key={label}
                 className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[110px_1fr] sm:gap-4"
               >
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--qu-text-body)]">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--sky-teal-700)]">
                   {label}
                 </p>
                 <p className="text-[16px] leading-relaxed text-[var(--qu-text-heading)]">
@@ -253,35 +268,35 @@ export function CaseStudyPage({
           </div>
         </div>
       </section>
+      </div>
 
       {/* Tabs */}
-      <div className="sticky top-0 z-30 mt-10 border-b border-[var(--qu-border-default)] bg-[var(--qu-surface-page)]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5">
-          <div className="flex gap-6 overflow-x-auto">
+      {/* tabs: a floating white pill, the open chapter a teal pill inside it */}
+      <div className="sticky top-3 z-30 mt-10 px-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_-12px_rgba(30,70,130,0.35)] ring-1 ring-white backdrop-blur-md">
+          <div className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
             {tabs.map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`relative whitespace-nowrap py-4 text-[14px] transition-colors ${
+                aria-current={tab === t ? "page" : undefined}
+                className={`whitespace-nowrap rounded-full px-4 py-2.5 text-[14px] font-bold transition-colors ${
                   tab === t
-                    ? "text-[var(--qu-text-accent)]"
-                    : "text-[var(--qu-text-body)] hover:text-[var(--qu-text-heading)]"
+                    ? "bg-[var(--sky-teal-700)] text-white shadow-[0_6px_14px_-6px_rgba(14,124,132,0.8)]"
+                    : "text-[var(--qu-text-body)] hover:bg-[var(--sky-aqua-50)] hover:text-[var(--qu-text-accent)]"
                 }`}
               >
                 {t}
-                {tab === t && (
-                  <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-[var(--qu-coral-500)]" />
-                )}
               </button>
             ))}
           </div>
-          <span className="hidden shrink-0 items-center gap-1.5 text-[11px] font-bold tracking-wider text-[var(--qu-text-body)] sm:flex">
+          <span className="sky-number hidden shrink-0 items-center gap-1.5 pr-4 text-[14px] tracking-wider text-[var(--sky-teal-500)] sm:flex">
             CHAPTER {chapter}/{tabs.length}
           </span>
         </div>
       </div>
 
-      <div className="px-5 pt-12 pb-28">
+      <div className="px-5 pt-12 pb-20">
         <motion.div
           key={tab}
           initial={{ opacity: 0, y: 12 }}
@@ -310,24 +325,22 @@ export function CaseStudyPage({
             const idx = PROJECTS.findIndex((p) => p.id === project.id);
             const next = PROJECTS[(idx + 1) % PROJECTS.length];
             return (
-              <div className="mx-auto mt-16 max-w-6xl border-t border-[var(--qu-border-default)] pt-8">
-                <p className="text-[11px] font-bold tracking-[0.2em] text-[var(--qu-text-body)]">
-                  NEXT QUEST
-                </p>
+              <div className="mx-auto mt-16 max-w-6xl">
+                <p className="sky-eyebrow">NEXT QUEST</p>
                 <button
                   onClick={() => onNextProject(next)}
-                  className="group mt-3 flex w-full items-center justify-between gap-4 rounded-2xl border border-[var(--qu-border-default)] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-28px_rgba(32,43,69,0.65)]"
+                  className="group mt-4 flex w-full items-center justify-between gap-4 rounded-[28px] bg-white p-5 text-left shadow-[var(--sky-card-shadow)] transition hover:-translate-y-0.5 hover:shadow-[0_24px_44px_-22px_rgba(20,70,130,0.55)]"
                 >
                   <span className="flex items-center gap-4">
                     {next.iconImage && (
                       <img
                         src={next.iconImage}
                         alt=""
-                        className="size-12 rounded-xl object-contain"
+                        className="size-14 rounded-2xl object-contain"
                       />
                     )}
                     <span>
-                      <span className="block text-[16px] font-semibold text-[var(--qu-text-heading)]">
+                      <span className="block text-[20px] text-[var(--qu-text-heading)] [font-family:var(--font-display)]">
                         {next.name}
                       </span>
                       <span className="block text-[13px] text-[var(--qu-text-body)]">
@@ -335,12 +348,17 @@ export function CaseStudyPage({
                       </span>
                     </span>
                   </span>
-                  <ArrowRight className="size-5 shrink-0 text-[var(--qu-text-accent)] transition-transform group-hover:translate-x-1" />
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--sky-yellow-400)] text-[var(--sky-ink)] transition-transform group-hover:translate-x-1">
+                    <ArrowRight className="size-5" />
+                  </span>
                 </button>
               </div>
             );
           })()}
       </div>
+
+      <Wave top="var(--sky-page)" bottom="var(--sky-navy-900)" />
+      <SkyFooter />
 
       {/* Prototype modal */}
       {showProtoModal && (
@@ -356,13 +374,12 @@ export function CaseStudyPage({
               ease: [0.22, 1, 0.36, 1],
             }}
             onClick={(e) => e.stopPropagation()}
-            className="relative mx-4 w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl"
-            style={{ border: "1.5px solid var(--qu-border-default)" }}
+            className="relative mx-4 w-full max-w-sm rounded-[32px] bg-white p-8 shadow-2xl"
           >
             {/* Icon */}
             <div
               className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl"
-              style={{ background: "var(--qu-peach-100)" }}
+              style={{ background: "var(--sky-pink-100)" }}
             >
               <Heart
                 className="size-7"
@@ -394,17 +411,13 @@ export function CaseStudyPage({
                 openContact(`Prototype request: ${project.name}`);
                 setShowProtoModal(false);
               }}
-              className="mt-6 w-full rounded-xl py-3 text-[14px] font-semibold text-white transition hover:brightness-105"
-              style={{
-                background: "var(--qu-action-primary)",
-                fontFamily: "var(--font-body)",
-              }}
+              className="sky-btn sky-btn--primary mt-6 w-full justify-center"
             >
               Request Access
             </button>
             <button
               onClick={() => setShowProtoModal(false)}
-              className="w-full rounded-xl py-3 text-[14px] font-semibold text-[var(--qu-text-body)] transition hover:bg-black/5"
+              className="mt-2 w-full rounded-full py-3 text-[14px] font-bold text-[var(--qu-text-body)] transition hover:bg-[var(--sky-aqua-50)]"
             >
               Close
             </button>
@@ -417,7 +430,7 @@ export function CaseStudyPage({
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[12px] font-semibold tracking-[0.2em] text-[var(--qu-text-accent)]">
+    <p className="sky-eyebrow">
       {children}
     </p>
   );
@@ -845,7 +858,7 @@ function Overview({
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="min-w-0">
           <Kicker>OVERVIEW</Kicker>
-          <h2 className="mt-2 break-words text-[26px] leading-tight text-[var(--qu-text-heading)] sm:text-[34px]">
+          <h2 className="mt-4 break-words text-[26px] leading-tight font-bold text-[var(--sky-teal-500)] sm:text-[34px]">
             {o.title}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--qu-text-body)]">
@@ -898,7 +911,7 @@ function Overview({
           return (
             <div
               key={m.label}
-              className="rounded-2xl border border-[var(--qu-border-default)] bg-white p-4"
+              className="rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-4"
             >
               <p className="flex items-center gap-2 text-[12px] font-semibold tracking-wide text-[var(--qu-text-accent)]">
                 <Icon className="size-4" /> {m.label}
@@ -912,7 +925,7 @@ function Overview({
       </div>
 
       <div
-        className={`grid items-center gap-8 rounded-3xl border border-[var(--qu-border-default)] bg-white p-6 ${
+        className={`grid items-center gap-8 rounded-[32px] bg-white shadow-[var(--sky-card-shadow)] p-6 ${
           o.problemVisual ? "" : "md:grid-cols-[1fr_200px]"
         }`}
       >
@@ -941,7 +954,7 @@ function Overview({
                       className="mx-auto size-16 object-contain"
                     />
                   ) : (
-                    <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[var(--qu-peach-100)] text-[var(--qu-text-accent)]">
+                    <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[var(--sky-tint)] text-[var(--qu-text-accent)]">
                       <Icon className="size-5" />
                     </span>
                   )}
@@ -983,7 +996,7 @@ function Overview({
         <div>
           <Kicker>BREAKDOWN OF THE SOLUTION</Kicker>
           {o.solutionsTitle && (
-            <h3 className="mt-2 text-[22px] leading-tight text-[var(--qu-text-heading)]">
+            <h3 className="mt-3 text-[22px] leading-tight text-[var(--qu-text-heading)]">
               {o.solutionsTitle}
             </h3>
           )}
@@ -991,7 +1004,7 @@ function Overview({
             {o.solutions.map((sol) => (
               <div
                 key={sol.title}
-                className="flex flex-col rounded-2xl border border-[var(--qu-border-default)] bg-white p-4"
+                className="flex flex-col rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-4"
               >
                 <div className="rounded-xl bg-[var(--qu-surface-page)] px-6 pt-5">
                   <img
@@ -1023,7 +1036,7 @@ function Research({ cs }: { cs: CaseStudy }) {
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="min-w-0">
           <Kicker>RESEARCH</Kicker>
-          <h2 className="mt-2 break-words text-[24px] leading-tight text-[var(--qu-text-heading)] sm:text-[32px]">
+          <h2 className="mt-4 break-words text-[24px] leading-tight font-bold text-[var(--sky-teal-500)] sm:text-[32px]">
             {r.title}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--qu-text-body)]">
@@ -1031,7 +1044,7 @@ function Research({ cs }: { cs: CaseStudy }) {
           </p>
         </div>
         <div
-          className="relative flex items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--hw-rose-from)] to-[var(--hw-rose-to)]"
+          className="relative flex items-center justify-center overflow-hidden rounded-[32px] bg-gradient-to-br from-[var(--hw-rose-from)] to-[var(--hw-rose-to)]"
           style={{ minHeight: 200 }}
         >
           {r.illustration ? (
@@ -1056,7 +1069,7 @@ function Research({ cs }: { cs: CaseStudy }) {
           return (
             <div
               key={m.title}
-              className="rounded-2xl border border-[var(--qu-border-default)] bg-white p-5"
+              className="rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5"
             >
               {m.image ? (
                 <img
@@ -1065,7 +1078,7 @@ function Research({ cs }: { cs: CaseStudy }) {
                   className="size-14 object-contain"
                 />
               ) : (
-                <span className="grid size-10 place-items-center rounded-xl bg-[var(--qu-peach-100)] text-[var(--qu-text-accent)]">
+                <span className="grid size-10 place-items-center rounded-xl bg-[var(--sky-tint)] text-[var(--qu-text-accent)]">
                   <Icon className="size-5" />
                 </span>
               )}
@@ -1092,9 +1105,9 @@ function Research({ cs }: { cs: CaseStudy }) {
             return (
               <div
                 key={i}
-                className="rounded-2xl border border-[var(--qu-border-default)] bg-white p-6 text-center"
+                className="rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-6 text-center"
               >
-                <span className="mx-auto grid size-14 place-items-center rounded-full bg-[var(--qu-peach-100)] text-[var(--qu-text-accent)]">
+                <span className="mx-auto grid size-14 place-items-center rounded-full bg-[var(--sky-tint)] text-[var(--qu-text-accent)]">
                   <Icon className="size-6" />
                 </span>
                 <p className="mt-3 text-[14px] leading-relaxed text-[var(--qu-text-heading)]">
@@ -1129,7 +1142,7 @@ function Research({ cs }: { cs: CaseStudy }) {
       </div>
 
       {r.hmw && (
-        <div className="rounded-3xl bg-[var(--qu-surface-dark)] p-6 text-white sm:p-8">
+        <div className="rounded-[32px] bg-[var(--qu-surface-dark)] p-6 text-white sm:p-8">
           <p className="text-[12px] font-semibold tracking-[0.2em] text-[var(--qu-text-accent-on-dark)]">
             HOW MIGHT WE
           </p>
@@ -1343,7 +1356,7 @@ function DesignProcess({
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="min-w-0">
           <Kicker>DESIGN PROCESS</Kicker>
-          <h2 className="mt-2 break-words text-[24px] leading-tight text-[var(--qu-text-heading)] sm:text-[32px]">
+          <h2 className="mt-4 break-words text-[24px] leading-tight font-bold text-[var(--sky-teal-500)] sm:text-[32px]">
             {p.title}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--qu-text-body)]">
@@ -1352,7 +1365,7 @@ function DesignProcess({
         </div>
         {p.imageContain ? (
           <figure className="min-w-0">
-            <div className="overflow-hidden rounded-3xl border border-[var(--qu-border-default)] bg-white p-3">
+            <div className="overflow-hidden rounded-[32px] bg-white shadow-[var(--sky-card-shadow)] p-3">
               <img
                 src={p.image}
                 alt={p.imageCaption ?? "Design process"}
@@ -1385,7 +1398,7 @@ function DesignProcess({
       {p.changes && (
         <div>
           <Kicker>ITERATIONS</Kicker>
-          <h3 className="mt-2 text-[20px] text-[var(--qu-text-heading)]">
+          <h3 className="mt-3 text-[20px] text-[var(--qu-text-heading)]">
             What changed between versions, and why
           </h3>
           <div className="mt-4 space-y-3">
@@ -1398,7 +1411,7 @@ function DesignProcess({
             {p.changes.map((c) => (
               <div
                 key={c.area}
-                className="grid gap-2 rounded-2xl border border-[var(--qu-border-default)] bg-white p-5 md:grid-cols-[1fr_1.3fr_1.3fr_1.3fr] md:items-center md:gap-4"
+                className="grid gap-2 rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5 md:grid-cols-[1fr_1.3fr_1.3fr_1.3fr] md:items-center md:gap-4"
               >
                 <p className="text-[15px] font-semibold text-[var(--qu-text-heading)]">
                   {c.area}
@@ -1427,10 +1440,10 @@ function DesignProcess({
           return (
             <div
               key={s.title}
-              className="rounded-2xl border border-[var(--qu-border-default)] bg-white p-5"
+              className="rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5"
             >
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-[var(--qu-peach-100)] text-[var(--qu-text-accent)]">
+                <span className="grid size-10 place-items-center rounded-xl bg-[var(--sky-tint)] text-[var(--qu-text-accent)]">
                   <Icon className="size-5" />
                 </span>
                 <span className="text-[13px] font-semibold text-[var(--qu-text-accent)]">
@@ -1505,7 +1518,7 @@ function Results({ cs }: { cs: CaseStudy }) {
     <div className="mx-auto max-w-6xl space-y-12">
       <div className="max-w-2xl">
         <Kicker>RESULTS</Kicker>
-        <h2 className="mt-2 text-[24px] leading-tight text-[var(--qu-text-heading)] sm:text-[32px]">
+        <h2 className="mt-4 text-[24px] leading-tight font-bold text-[var(--sky-teal-500)] sm:text-[32px]">
           {r.title}
         </h2>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--qu-text-body)]">
@@ -1530,9 +1543,9 @@ function Results({ cs }: { cs: CaseStudy }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-2xl border border-[var(--qu-border-default)] bg-white p-5"
+              className="rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5"
             >
-              <span className="mb-3 grid size-9 place-items-center rounded-xl bg-[var(--qu-peach-100)] text-[var(--qu-text-accent)]">
+              <span className="mb-3 grid size-9 place-items-center rounded-xl bg-[var(--sky-tint)] text-[var(--qu-text-accent)]">
                 <Trophy className="size-4" />
               </span>
               <p className="text-[15px] font-semibold leading-snug text-[var(--qu-text-heading)]">
@@ -1571,9 +1584,9 @@ function Results({ cs }: { cs: CaseStudy }) {
       )}
 
       {r.next && (
-        <div className="rounded-3xl border border-[var(--qu-border-default)] bg-white p-6 sm:p-8">
+        <div className="rounded-[32px] bg-white shadow-[var(--sky-card-shadow)] p-6 sm:p-8">
           <Kicker>NEXT VALIDATION</Kicker>
-          <h3 className="mt-2 text-[22px] leading-tight text-[var(--qu-text-heading)]">
+          <h3 className="mt-3 text-[22px] leading-tight text-[var(--qu-text-heading)]">
             {r.next.title}
           </h3>
           <p className="mt-2 text-[14px] leading-relaxed text-[var(--qu-text-body)]">
@@ -1626,7 +1639,7 @@ function Reflection({ cs, projectName }: { cs: CaseStudy; projectName: string })
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <Kicker>REFLECTION</Kicker>
-        <h2 className="mt-2 text-[24px] leading-tight text-[var(--qu-text-heading)] sm:text-[32px]">
+        <h2 className="mt-4 text-[24px] leading-tight font-bold text-[var(--sky-teal-500)] sm:text-[32px]">
           {r.title}
         </h2>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--qu-text-body)]">
@@ -1637,9 +1650,9 @@ function Reflection({ cs, projectName }: { cs: CaseStudy; projectName: string })
         {r.points.map((pt, i) => (
           <div
             key={i}
-            className="flex items-start gap-3 rounded-2xl border border-[var(--qu-border-default)] bg-white p-4"
+            className="flex items-start gap-3 rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-4"
           >
-            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[var(--qu-peach-100)] text-[12px] font-semibold text-[var(--qu-text-accent)]">
+            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[var(--sky-tint)] text-[12px] font-semibold text-[var(--qu-text-accent)]">
               {i + 1}
             </span>
             <p className="text-[14px] leading-relaxed text-[var(--qu-text-heading)]">
@@ -1654,7 +1667,7 @@ function Reflection({ cs, projectName }: { cs: CaseStudy; projectName: string })
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {cs.resources.map((res) => {
               const cls =
-                "block rounded-2xl border border-[var(--qu-border-default)] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-28px_rgba(32,43,69,0.65)]";
+                "block rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-4 text-left transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-28px_rgba(32,43,69,0.65)]";
               const inner = (
                 <>
                   <span className="block text-[15px] font-semibold text-[var(--qu-text-heading)]">
@@ -1738,11 +1751,11 @@ function Competitors({
   return (
     <div className="mx-auto max-w-6xl">
       <Kicker>COMPETITIVE ANALYSIS</Kicker>
-      <h3 className="mt-2 text-[22px] leading-tight text-[var(--qu-text-heading)]">
+      <h3 className="mt-3 text-[22px] leading-tight text-[var(--qu-text-heading)]">
         {c.title}
       </h3>
       <p className="mt-1 text-[14px] text-[var(--qu-text-body)]">{c.body}</p>
-      <div className="relative mt-5 overflow-x-auto rounded-2xl border border-[var(--qu-border-default)] bg-white">
+      <div className="relative mt-5 overflow-x-auto rounded-[24px] bg-white shadow-[var(--sky-card-shadow)]">
         <div className="min-w-[760px]">
           <div className="grid" style={{ gridTemplateColumns: cols }}>
             <div className="self-end px-4 py-4 text-[10px] font-bold tracking-[0.16em] text-[var(--qu-text-accent)]">
@@ -1751,7 +1764,7 @@ function Competitors({
             {c.apps.map((a) => (
               <div
                 key={a.name}
-                className={`px-4 py-4 ${a.me ? "bg-[var(--qu-peach-100)]/60" : ""}`}
+                className={`px-4 py-4 ${a.me ? "bg-[var(--sky-aqua-50)]" : ""}`}
               >
                 <p
                   className={`text-[16px] font-semibold ${
@@ -1777,7 +1790,7 @@ function Competitors({
                 <div
                   key={i}
                   className={`flex items-center gap-2 px-4 py-3 text-[13px] text-[var(--qu-text-heading)] ${
-                    c.apps[i]?.me ? "bg-[var(--qu-peach-100)]/60 font-medium" : ""
+                    c.apps[i]?.me ? "bg-[var(--sky-aqua-50)] font-medium" : ""
                   }`}
                 >
                   <LevelMark level={cell.level} />
@@ -1796,7 +1809,7 @@ function Competitors({
           </span>
         ))}
       </div>
-      <div className="mt-4 flex flex-col gap-2 rounded-2xl bg-[var(--qu-surface-dark)] p-5 text-white sm:flex-row sm:items-center sm:gap-5">
+      <div className="mt-4 flex flex-col gap-2 rounded-[24px] bg-[var(--qu-surface-dark)] p-5 text-white sm:flex-row sm:items-center sm:gap-5">
         <span className="shrink-0 text-[11px] font-bold tracking-[0.18em] text-[var(--qu-text-accent-on-dark)]">
           THE GAP
         </span>
@@ -1816,7 +1829,7 @@ function Ideation({
     <div className="space-y-10">
       <div>
         <Kicker>IDEATING</Kicker>
-        <h3 className="mt-2 text-[22px] leading-tight text-[var(--qu-text-heading)]">
+        <h3 className="mt-3 text-[22px] leading-tight text-[var(--qu-text-heading)]">
           {d.title}
         </h3>
         <p className="mt-1 text-[14px] text-[var(--qu-text-body)]">{d.body}</p>
@@ -1824,7 +1837,7 @@ function Ideation({
           {d.groups.map((g) => (
             <div
               key={g.hmw}
-              className="flex flex-col rounded-2xl border border-[var(--qu-border-default)] bg-white p-5"
+              className="flex flex-col rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5"
             >
               <p className="text-[10px] font-bold tracking-[0.16em] text-[var(--qu-text-accent)]">
                 {g.hmw}
@@ -1846,7 +1859,7 @@ function Ideation({
                   </li>
                 ))}
               </ul>
-              <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--qu-peach-100)] px-3 py-1.5 text-[12px] font-semibold text-[var(--qu-text-heading)]">
+              <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--sky-tint)] px-3 py-1.5 text-[12px] font-semibold text-[var(--qu-text-heading)]">
                 <ArrowRight className="size-3.5 text-[var(--qu-text-accent)]" /> {g.area}
               </span>
             </div>
@@ -1860,7 +1873,7 @@ function Ideation({
           {d.structureBody}
         </p>
         <div className="mt-5 grid gap-3 md:grid-cols-[180px_1fr]">
-          <div className="rounded-2xl bg-[var(--qu-surface-dark)] p-4 text-white">
+          <div className="rounded-[24px] bg-[var(--qu-surface-dark)] p-4 text-white">
             <p className="text-[10px] font-bold tracking-[0.16em] text-[var(--qu-text-accent-on-dark)]">
               START
             </p>
@@ -1874,7 +1887,7 @@ function Ideation({
               <div
                 key={t.name}
                 className={`rounded-2xl border border-[var(--qu-border-default)] p-4 ${
-                  i === 0 ? "bg-[var(--qu-peach-100)]/60" : "bg-white"
+                  i === 0 ? "bg-[var(--sky-aqua-50)]" : "bg-white"
                 }`}
               >
                 <p

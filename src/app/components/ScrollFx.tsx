@@ -8,7 +8,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Moti
 
 /*
  * Scroll-linked effects in the spirit of Apple's product pages: things are tied to the scroll position
- * itself rather than played once, so scrolling back runs them backwards. They only move and scale things
+ * itself rather than played once, so scrolling back runs them backwards. They only move things
  * (nothing fades out), and they run on Motion values, so scrolling never re-renders React.
  * With reduced motion everything is simply shown in place.
  */
@@ -36,7 +36,7 @@ export function ScrollXpBar() {
         zIndex: 60,
         transformOrigin: "0 50%",
         scaleX,
-        background: "linear-gradient(90deg, var(--qu-coral-500), var(--qu-gold-500))",
+        background: "linear-gradient(90deg, var(--sky-teal-400), var(--sky-yellow-400))",
         boxShadow: "0 0 10px var(--hw-legendary-glow)",
       }}
     />
@@ -67,29 +67,4 @@ export function ScrollReveal({
       {children}
     </motion.div>
   );
-}
-
-/** shrinks back a little as it scrolls away off the top, like a product hero */
-export function ScrollAway({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const p = useScrollProgress(ref, ["start start", "end start"]);
-  const scale = useTransform(p, [0, 1], [1, 0.9]);
-  return (
-    <motion.div ref={ref} className={className} style={reduce ? undefined : { scale, transformOrigin: "50% 0%" }}>
-      {children}
-    </motion.div>
-  );
-}
-
-/** grows from a smaller card into full size as it comes up the screen; the picture inside zooms out at the same time */
-export function useZoomIn(ref: RefObject<HTMLElement | null>) {
-  const reduce = useReducedMotion();
-  const p = useScrollProgress(ref, ["start end", "start 0.5"]);
-  const scale = useTransform(p, [0, 1], [0.9, 1]);
-  const radius = useTransform(p, [0, 1], [44, 24]);
-  const imageScale = useTransform(p, [0, 1], [1.12, 1]);
-  return reduce
-    ? { card: {}, image: {} }
-    : { card: { scale, borderRadius: radius }, image: { scale: imageScale } };
 }

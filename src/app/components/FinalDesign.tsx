@@ -7,7 +7,7 @@ export function FinalDesign({
 }) {
   return (
     <div className="mx-auto max-w-6xl">
-      <p className="text-[12px] font-semibold tracking-[0.2em] text-[var(--qu-text-accent)]">
+      <p className="sky-eyebrow">
         FINAL DESIGN
       </p>
       <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[var(--qu-text-body)]">
@@ -27,10 +27,10 @@ export function FinalDesign({
             aria-label={finalDesign.prototype.caption}
           />
           <div>
-            <p className="text-[12px] font-semibold tracking-[0.2em] text-[var(--qu-text-accent)]">
+            <p className="sky-eyebrow">
               PROTOTYPE
             </p>
-            <h3 className="mt-2 text-[22px] leading-tight text-[var(--qu-text-heading)]">
+            <h3 className="mt-4 text-[22px] leading-tight text-[var(--qu-text-heading)]">
               Tap through the V2 screens
             </h3>
             <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[var(--qu-text-body)]">
@@ -42,7 +42,7 @@ export function FinalDesign({
               href={finalDesign.prototype.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--qu-action-primary)] px-5 py-3 text-[14px] font-semibold text-[var(--qu-text-on-accent)] transition hover:brightness-105"
+              className="sky-btn sky-btn--primary mt-5"
             >
               Open the prototype in Figma ↗
             </a>
@@ -52,7 +52,7 @@ export function FinalDesign({
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {finalDesign.images.map((image) => (
           <figure key={image.caption} className="min-w-0">
-            <div className="overflow-hidden rounded-2xl border border-[var(--qu-border-default)] bg-white">
+            <div className="overflow-hidden rounded-[24px] bg-white shadow-[var(--sky-card-shadow)]">
               <img
                 src={image.src}
                 alt={image.caption}
@@ -74,7 +74,7 @@ export function FinalDesign({
             <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {finalDesign.interactionDetails.map((image) => (
                 <figure key={image.caption} className="min-w-0">
-                  <div className="overflow-hidden rounded-2xl border border-[var(--qu-border-default)] bg-white">
+                  <div className="overflow-hidden rounded-[24px] bg-white shadow-[var(--sky-card-shadow)]">
                     <img
                       src={image.src}
                       alt={image.caption}
@@ -91,10 +91,10 @@ export function FinalDesign({
         )}
       {finalDesign.styleGuide && (
         <div className="mt-14">
-          <p className="text-[12px] font-semibold tracking-[0.2em] text-[var(--qu-text-accent)]">
+          <p className="sky-eyebrow">
             STYLE GUIDE
           </p>
-          <h3 className="mt-2 text-[22px] leading-tight text-[var(--qu-text-heading)]">
+          <h3 className="mt-4 text-[22px] leading-tight text-[var(--qu-text-heading)]">
             A visual system with clear roles
           </h3>
           <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -115,7 +115,7 @@ export function FinalDesign({
             ))}
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="flex items-center gap-5 rounded-2xl border border-[var(--qu-border-default)] bg-white p-5">
+            <div className="flex items-center gap-5 rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5">
               <span
                 className="text-[44px] leading-none text-[#2B2D42]"
                 style={{ fontFamily: "Inter, sans-serif", fontWeight: 800 }}
@@ -126,13 +126,13 @@ export function FinalDesign({
                 {finalDesign.styleGuide.type}
               </p>
             </div>
-            <ul className="space-y-2 rounded-2xl border border-[var(--qu-border-default)] bg-white p-5">
+            <ul className="space-y-2 rounded-[24px] bg-white shadow-[var(--sky-card-shadow)] p-5">
               {finalDesign.styleGuide.rules.map((rule) => (
                 <li
                   key={rule}
                   className="flex items-start gap-2 text-[13px] leading-relaxed text-[var(--qu-text-heading)]"
                 >
-                  <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[var(--qu-coral-500)]" />
+                  <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[var(--sky-deco)]" />
                   {rule}
                 </li>
               ))}
